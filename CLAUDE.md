@@ -177,6 +177,16 @@ app/
 
 ---
 
+## Povolení: konverze obrázků do WebP
+
+Nástroj `cwebp` (a obdobné čistě lokální konverzní nástroje) smí Claude používat bez ptaní
+na povolení ve všech projektech založených z tohoto starteru — včetně kopírování/přesouvání
+zdrojových i výstupních souborů obrázků v rámci `public/`. Jde jen o lokální konverzi
+souborů v repu, ne o destruktivní ani sdílenou akci, proto nepotřebuje explicitní souhlas
+pokaždé znovu.
+
+---
+
 ## Konvence
 
 - **Tmavý theme**: `bg-gray-900 text-white` na body (v layout.tsx)
