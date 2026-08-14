@@ -207,12 +207,12 @@ Pro každou novou doménu se nastavuje přesměrování e-mailu přes **Zoho Mai
 2. Přidej doménu: Settings → Domains → Add Domain → zadej `DOMENA.cz`
 3. Ověř doménu přidáním TXT záznamu do DNS (Zoho zobrazí přesnou hodnotu)
 4. Nastav MX záznamy dle instrukcí Zoho (obvykle `mx.zoho.eu`)
-5. Vytvoř aliasy / přesměrování: Settings → Email Forwarding → přidej `info@DOMENA.cz` → přesměruj na `hynek@darbujan.cz`
+5. Vytvoř aliasy / přesměrování: Settings → Email Forwarding → přidej `info@DOMENA.cz` → přesměruj na `redakce@sokujiciodhaleni.cz`
 
 ### Checklist pro e-mail
 - [ ] Doména přidána a ověřena v Zoho Mail
 - [ ] MX záznamy nastaveny v DNS
-- [ ] Přesměrování `info@DOMENA.cz → hynek@darbujan.cz` funguje
+- [ ] Přesměrování `info@DOMENA.cz → redakce@sokujiciodhaleni.cz` funguje
 
 ---
 
