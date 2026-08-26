@@ -5,6 +5,70 @@ Hynek řekne název a nápad → Claude udělá vše ostatní.
 
 ---
 
+## Platforma: Universal Content API (UCA) — čti jako první
+
+Existuje sdílený backend **Universal Content API** (`https://content-api.darbujan.com`,
+zdroj: `universalContentApi`), postavený přesně pro tenhle účel: dát každému
+projektu založenému z tohoto starteru content/data vrstvu (records + media),
+komunitní submissions, assety a promo bloky — bez toho, aby si každý projekt
+musel stavět vlastní backend/DB.
+
+**Než začneš implementovat nový backend, databázi nebo storage vrstvu,
+nejdřív ověř, jestli to už neumí Universal Content API.** Model je jednoduchý:
+`Project` → `Collection` (libovolný název, např. `assets`, `promotions`,
+`fish-suggestions`) → `Record` (`status: pending|approved|rejected` +
+libovolný `data` JSON) → volitelný `Media` navázaný na record. Token je vždy
+server-only a scoped na jeden projekt (projekt se odvozuje z tokenu, ne
+z URL) — nikdy ho neposílej do klienta.
+
+### Co starter už obsahuje (znovupoužitelné moduly)
+
+| Modul | Kde | Co dělá |
+|---|---|---|
+| UCA klient | `lib/uca/{client,records,media,types}.ts` | Obecný `getRecords`/`getRecord`/`createRecord`/`uploadMedia` nad libovolnou collection. Server-only (`import "server-only"`). |
+| Project config | `app/config/project.ts` | Čistě informativní `projectConfig` — slug/name/domain + `features` přepínače (nic runtime nekontrolují, jen dokumentují, co projekt používá). |
+| Assets | `lib/assets/get-assets.ts` | `getAssets()`, `getLatestAsset()`, `getAssetsByTag(tag)` nad UCA collection `assets`. Jen čtení — assety se nahrávají ručně přes UCA admin. |
+| Promotions | `lib/promotions/{types,match-route,pick-promotion,get-promotions}.ts` | Banner/seller promo bloky cílené na route (`page_pattern`: `/x` přesně, `/x/*` podstrom, `*` vše), priorita exact > wildcard > global, weighted-random výběr. `getActivePromotionForRoute(placement, pathname)`. |
+| AdSlot | `components/promotions/AdSlot.tsx` | Server komponenta, vybere promotion server-side, veškerý vzhled deleguje volajícímu přes `render` prop. Nikde není zapnutá automaticky. |
+| Community submissions | `lib/community/{create-submission,get-records}.ts` | `createCommunitySubmission({ collection, data, media })` pro vzor formulář → pending record → volitelný upload. `getApprovedRecords`/`getOwnPendingRecords`. |
+| Streams | `features/streams/{types,twitch,youtube,kick,index}.ts` | `getLiveStreams(query)` agreguje Twitch/YouTube/Kick, chybějící env = daná platforma se tiše přeskočí (`status: "not-configured"`), chyba jedné nesrazí ostatní. |
+| Feedback | `components/FeedbackCallout.tsx` | Jednoduché `<FeedbackCallout email title message />`, bez auth-gatingu. |
+| Steam auth | `features/steam-auth/README.md` | **Pouze dokumentace, žádný kód** — vyžaduje vlastní DB, viz níže. |
+
+### Jak zapínat/vypínat features
+
+`app/config/project.ts` je jediné místo, kde je na první pohled vidět, co
+projekt používá — `projectConfig.features.*` ale sám o sobě nic nezapíná,
+je to jen čitelný přehled pro tebe i pro budoucí Claude Code session. Zapnutí
+featury reálně znamená: nastavit potřebné env proměnné a začít modul
+importovat/používat ve stránkách. Nezapomeň si přepínač i reálně nastavit na
+`true`, ať zůstane pravdivý.
+
+### ENV proměnné
+
+Viz `.env.example`. Minimum pro UCA: `UCA_BASE_URL`, `UCA_PROJECT_SLUG`,
+`UCA_API_TOKEN`. Zbytek (`STEAM_*`, `TWITCH_*`, `YOUTUBE_API_KEY`, `KICK_*`)
+jen pokud danou feature projekt opravdu používá.
+
+### Steam auth — proč není implementovaný
+
+Steam login vyžaduje vlastní databázi pro uživatele (nickname/avatar/
+is_blocked) a starter má záměrně zůstat bez DB závislosti. `features/
+steam-auth/README.md` popisuje ověřený integrační postup (OpenID login,
+callback, HMAC session cookie, DB lookup) — implementuj ho až když ho
+projekt reálně potřebuje, ne dopředu.
+
+### Co NEkopírovat z jiných projektů bez potřeby
+
+Konkrétní byznys logika, design a obsah (typy postav, herní entity,
+affiliate kampaně, konkrétní texty) z jiných projektů (např. HowToFish.cz)
+do starteru ani do nového projektu nepatří, pokud to nový projekt reálně
+nepotřebuje. Starter dává infrastrukturu, ne vzhled ani obsah — viz
+`docs/STARTER.md` pro rychlý postup založení nového projektu a krátký popis
+každého modulu.
+
+---
+
 ## Nastavení nového MacBooku (udělat jednou)
 
 Bez těchto nástrojů Claude nemůže plně automatizovat zakládání projektů.
