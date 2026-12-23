@@ -17,6 +17,9 @@ nezapíná/nevypíná v kódu — je to jen čitelný přehled pro tebe i Claude
 Nahraď i zbylé `PROJECT_*` placeholdery v `app/layout.tsx`, `app/page.tsx`,
 `app/api/og/route.tsx`, `package.json`.
 
+Vyplň `PRODUCT_ANALYSIS.md`, stačí pár vět. `AGENTS.md` a
+`PRODUCT_PRINCIPLES.md` nech beze změny, nový projekt je přebírá.
+
 ## 3. Založ projekt v UCA
 V `universalContentApi` Filament adminu:
 - vytvoř `Project` (stejný `slug` jako v `app/config/project.ts`),

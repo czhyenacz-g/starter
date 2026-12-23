@@ -5,6 +5,16 @@ Hynek řekne název a nápad → Claude udělá vše ostatní.
 
 ---
 
+## Problem First — produktový princip
+
+Každý projekt začíná problémem zákazníka, ne seznamem funkcí:
+`Problem → Awareness → Solution → Action`. Pravidlo, otázky před novou funkcí,
+zásady pro homepage a pro autonomní agenty jsou v `PRODUCT_PRINCIPLES.md`.
+U nového projektu nejdřív stručně vyplň `PRODUCT_ANALYSIS.md`, homepage piš
+podle něj.
+
+---
+
 ## Platforma: Universal Content API (UCA) — čti jako první
 
 Existuje sdílený backend **Universal Content API** (`https://content-api.darbujan.com`,
@@ -288,6 +298,8 @@ Pro každou novou doménu se nastavuje přesměrování e-mailu přes **Zoho Mai
 ## Checklist pro nový projekt
 
 - [ ] Nahrazeny všechny `PROJECT_*` placeholdery
+- [ ] Vyplněný `PRODUCT_ANALYSIS.md` (co není ověřené, je označené jako hypotéza)
+- [ ] Homepage říká, pro koho projekt je, jaký problém řeší a co má návštěvník udělat
 - [ ] `package.json` má správné `"name"`
 - [ ] `npm install` proběhl
 - [ ] `npm run dev` funguje na localhost:3000
