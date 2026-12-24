@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --conditions=react-server --test test/*.test.ts"
+    "test": "node --conditions=react-server --test test/*.test.ts",
+    "mcp:server-json": "node scripts/mcp-server-json.ts",
+    "mcp:check": "node scripts/mcp-check.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",

@@ -321,15 +321,18 @@ MCP server (jen veřejné projekty, postup v `docs/mcp.md`):
 - [ ] MCP server funguje v produkci.
 - [ ] Dokumentace odpovídá skutečným nástrojům.
 - [ ] MCP nezpřístupňuje neveřejná data.
-- [ ] Funguje měření používání.
-- [ ] Jsou připravené registrační podklady.
-- [ ] Je evidován stav registrace do katalogů.
+- [ ] `npm run mcp:check` proti produkci končí větou „Připraveno k registraci“.
+- [ ] Projekt je v centrální evidenci MCP serverů: denní kontrola, měření i veřejný katalog.
+- [ ] V centrálním přehledu je vidět první volání.
+- [ ] Server je v oficiálním MCP Registry a stav ostatních katalogů se sleduje v evidenci.
 
 ---
 
 ## MCP server: trvalé pravidlo
 
 Každý nový veřejný projekt musí obsahovat funkční MCP server a aktuální veřejnou MCP dokumentaci. Při implementaci nové veřejné funkcionality vždy vyhodnoť, zda má praktický smysl zpřístupnit ji prostřednictvím MCP. Maximálně využívej existující aplikační logiku. Nevytvářej komplexní funkcionalitu pouze kvůli MCP. Při změnách udržuj metadata, popisy nástrojů, dokumentaci a registrační podklady aktuální. Respektuj principy Problem First a KISS.
+
+Při založení každého nového veřejného projektu připrav funkční MCP, dokumentaci, metadata, centrální měření a registrační podklady. Po skutečném spuštění produkce ověř MCP klientem, přidej projekt do centrální evidence a zahrň jej do procesu bezplatných MCP registrací. Neveřejné projekty nikdy automaticky nepublikuj.
 
 ---
 
