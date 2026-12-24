@@ -34,7 +34,7 @@ Do logu se píše řádek `{"log":"mcp",…}` s názvem nástroje, výsledkem, d
 - `/mcp`, `/mcp.json` a `/llms.txt` vracejí 200 a správnou doménu.
 - Oficiální klient získá seznam nástrojů a zavolá každý z nich. Samotné otevření `/api/mcp` v prohlížeči jako test nestačí.
 - Doména za ochranou WEDOS může blokovat klienty s `User-Agent: node`. Vyzkoušej to a případně nastav výjimku pro `/api/mcp`.
-- Projekt přidej do společné kontroly: `python3 /srv/projects/.mcp-rollout/scripts/add-server.py <id> <url> <složka>`.
+- Projekt přidej do společné denní kontroly MCP serverů.
 
 ## Registrace do katalogů
 
