@@ -68,7 +68,22 @@ vlastníka (server-side filtr, nikdy client-side).
 email="..." title="..." message="..." />`, žádná auth-gating logika
 (starter defaultně nemá auth).
 
-## 6. Deploy
+## 6. Více jazyků (volitelné)
+Jen když má projekt doložené publikum v druhém jazyce. Jednojazyčný projekt nic z toho nepotřebuje.
+
+- **Jazyk nese adresa.** Hlavní jazyk zůstane na původních adresách, další dostane prefix (`/en`). Bez přesměrování podle IP a bez cookie.
+- **Jedna stránka, ne dvě aplikace.** Sdílená komponenta dostane `lang`, trasy v obou jazycích ji jen zavolají. Pro správný `<html lang>` mají jazyky vlastní kořenový layout (`app/(cs)/layout.tsx`, `app/en/layout.tsx`).
+- **Texty vedle sebe:** `t("česky", "english")` se dvěma povinnými parametry. Chybějící překlad pak odhalí TypeScript. Nepřekládejte za běhu.
+- **Jeden seznam stránek** s adresou v každém jazyce. Čte ho navigace, přepínač, sitemap, hreflang i měření.
+- **Přepínač** vede na stejnou stránku, ne na úvodní. Vyznačte aktivní jazyk a vyzkoušejte ho i na mobilu.
+- **Čísla, měna a data** přes `Intl` s jazykem. Měnu nepřepočítávejte, jen ji jinak zapište.
+- **Metadata pro každý jazyk zvlášť:** title, description, canonical na sebe, `hreflang` oběma směry a `x-default`, `og:locale`, `og:url`, vlastní OG obrázek a jeho popis. Totéž RSS a strukturovaná data.
+- **Sdílení:** text, předmět e-mailu i odkaz v jazyce stránky.
+- **Obsah z UCA:** překlad patří do stejného záznamu (pole `en`), aby se verze nerozešly. Bez úplného překladu se v druhém jazyce nic neukáže a nevede na to odkaz.
+- **Hlášky z API** překládejte v prohlížeči podle stabilního kódu chyby. Kódy ani rozhraní kvůli jazyku neměňte.
+- **Test:** projděte sitemap a hledejte na stránkách znaky a odkazy druhého jazyka. Zkontrolujte, že každá hláška a stránka má obě verze.
+
+## 7. Deploy
 ```bash
 git init && git add . && git commit -m "init"
 gh repo create czhyenacz-g/PROJEKT_NAZEV --public --source=. --push
