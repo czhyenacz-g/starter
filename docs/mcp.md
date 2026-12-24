@@ -50,3 +50,7 @@ Před každým podáním ověř, že záznam neexistuje. Odeslaná žádost nen�
 ## Známé potíže
 
 Doména za WEDOS Protection může klientům s `User-Agent: node` vracet 401. Výjimka pro cestu `/api/mcp` se nastavuje v administraci WEDOS Global jako Combo Rule, ta je jen ve vyšším tarifu.
+
+## Plugin pro ChatGPT
+
+Volitelný krok navíc, jen když má pro uživatele skutečnou hodnotu. Postup a vypnutá šablona: [chatgpt-plugin.md](chatgpt-plugin.md).
