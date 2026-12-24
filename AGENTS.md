@@ -6,3 +6,15 @@ jsou v [CLAUDE.md](CLAUDE.md).
 - **Problem First:** před novou funkcí, stránkou nebo obsahem projdi otázky v [PRODUCT_PRINCIPLES.md](PRODUCT_PRINCIPLES.md). Bez jasných odpovědí patří nápad do backlogu jako hypotéza. Netýká se oprav chyb, bezpečnosti a údržby.
 - Nový projekt má vyplněný [PRODUCT_ANALYSIS.md](PRODUCT_ANALYSIS.md) dřív, než vznikne homepage.
 - Co web slibuje, musí fungovat. Plánované funkce označ jako plánované.
+
+## Spuštění a distribuce
+
+Produkt není dokončen pouze implementací. Součástí spuštění je dohledatelnost, distribuce, funkční kontakt a měření skutečného využívání.
+
+- **Kontakt:** poptávku nejdřív ulož (Universal Content API), teprve potom posílej upozornění. Výpadek e-mailu ji nesmí zahodit. Použij sdílené upozornění přes `human-requests`, nestav další odesílání.
+- **Bezpečné e-maily:** pevný předmět, cizí text jen v těle jako prostý text, limit na formulář, žádné klíče ani tokeny. Na neověřené adresy nic neposílej.
+- **Ověření:** formuláře a upozornění vyzkoušej na produkci s označenými testovacími údaji. Přijetí SMTP serverem není doručení do schránky.
+- **Katalogy a registry:** veď jeden dokument s texty a stavem žádostí. Nejdřív ověř, že záznam neexistuje. Odeslaná žádost není zveřejnění. Nic neplať a neobcházej ochrany.
+- **MCP server:** publikuj ho v oficiálním MCP Registry (`server.json`, `mcp-publisher`), řada katalogů z něj přebírá data. Při změně nástrojů nebo přihlášení vydej novou verzi, jinak ne.
+- **Měření:** sleduj aktivaci (první skutečné použití) a návrat, ne jen návštěvy. Vlastní testy z čísel vynech.
+- **KISS:** monitoring a reporty přidej do stávajících úloh, nestav nový systém.
