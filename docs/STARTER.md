@@ -53,6 +53,12 @@ AdSlot.tsx` je připravený render-prop wrapper (žádný vlastní vzhled).
 `features/steam-auth/README.md` pro ověřený integrační postup, až ho
 budeš skutečně potřebovat.
 
+**Přihlášení e-mailem** (`features/passwordless-auth/`): jednorázový odkaz
+místo hesla, relace v cookie, správa API klíčů. Hotové jsou části bez
+databáze (tokeny, cookies, kontrola původu, odeslání přes UCA), tabulky a
+bezpečnostní pravidla popisuje `README.md` tamtéž. Zapínejte ho, jen když
+projekt opravdu potřebuje účty.
+
 **Streams** (`features/streams/`) — Twitch/YouTube/Kick "kdo právě
 streamuje [hru/kategorii]". `getLiveStreams(query)` agreguje všechny tři,
 chybějící env proměnné = daná platforma se tiše přeskočí, chyba jednoho
