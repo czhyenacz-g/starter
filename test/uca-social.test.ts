@@ -24,5 +24,7 @@ test("předá schválený obsah a výpadek UCA nevyhodí výjimku", async () => 
 test("cron bez tajného klíče neprojde", async () => {
   process.env.CRON_SECRET = "k";
   assert.equal((await handleShareCron(new Request("https://web.cz"), () => [], config)).status, 401);
-  assert.equal((await handleShareCron(new Request("https://web.cz", { headers: { authorization: "Bearer k" } }), () => [], config)).status, 200);
+  assert.equal((await handleShareCron(new Request("https://web.cz", { headers: { authorization: "Bearer k" } }), () => [], { ...config, fetch: (async () => Response.json({ data: [] })) as unknown as typeof fetch })).status, 200);
+  // Neplatný token se pozná i bez nového obsahu.
+  assert.equal((await handleShareCron(new Request("https://web.cz", { headers: { authorization: "Bearer k" } }), () => [], { ...config, fetch: (async () => new Response("", { status: 401 })) as unknown as typeof fetch })).status, 502);
 });

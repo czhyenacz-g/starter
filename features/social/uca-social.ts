@@ -48,7 +48,17 @@ export async function shareToUca(items: readonly ShareItem[], config: ShareConfi
   if (!token) return [{ id: "-", status: "vypnuto: chybí UCA_SOCIAL_TOKEN" }];
   const base = (config.baseUrl ?? process.env.UCA_BASE_URL ?? "https://content-api.darbujan.com").replace(/\/+$/, "");
   const results: ShareResult[] = [];
-  for (const item of dueItems(items, config.since, config.now)) {
+  const due = dueItems(items, config.since, config.now);
+  if (!due.length) {
+    // Není co sdílet, aspoň se ověří spojení a token. Chyba se tak ukáže dřív než u prvního článku.
+    try {
+      const response = await (config.fetch ?? fetch)(`${base}/api/v1/social/brands`, { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, signal: AbortSignal.timeout(15_000) });
+      return [{ id: "-", status: response.ok ? "připojeno, nic nového" : `chyba ${response.status}` }];
+    } catch (error) {
+      return [{ id: "-", status: `chyba ${error instanceof Error ? error.name : "spojení"}` }];
+    }
+  }
+  for (const item of due) {
     try {
       const response = await (config.fetch ?? fetch)(`${base}/api/v1/social/posts`, {
         method: "POST",
@@ -83,5 +93,5 @@ export async function handleShareCron(request: Request, load: () => Promise<Shar
   const results = await shareToUca(await load(), config);
   const failed = results.filter((r) => r.status.startsWith("chyba"));
   if (failed.length) console.error("UCA Social:", failed.map((r) => `${r.id} ${r.status}`).join(", "));
-  return Response.json({ results });
+  return Response.json({ results }, { status: failed.length ? 502 : 200 });
 }
