@@ -4,7 +4,11 @@ Platí pro starter i pro každý projekt, který z něj vznikne. Technické post
 jsou v [CLAUDE.md](CLAUDE.md).
 
 - **Problem First:** před novou funkcí, stránkou nebo obsahem projdi otázky v [PRODUCT_PRINCIPLES.md](PRODUCT_PRINCIPLES.md). Bez jasných odpovědí patří nápad do backlogu jako hypotéza. Netýká se oprav chyb, bezpečnosti a údržby.
-- **Reuse First:** než začneš stavět vlastní službu, projdi společné služby UCA (`docs/SERVICES.md` v repozitáři universal-content-api). E-maily vždy přes `features/mailer/`, žádné vlastní SMTP, Resend ani schránka.
+- **Reuse First:** před e-maily, úložištěm, upozorněními, platbami, hostingem, voláním AI nebo jinou společnou infrastrukturou projdi katalog služeb UCA (`docs/SERVICES.md` v repozitáři universal-content-api, na vývojovém serveru `/srv/projects/universal-content-api/docs/SERVICES.md`). UCA je v režimu údržby: co chybí, zapiš tam do odložených úkolů. E-maily vždy přes `features/mailer/`, žádné vlastní SMTP, Resend ani schránka.
+- **KISS:** nejjednodušší řešení, které stačí.
+- **MCP First:** veřejný projekt má MCP server, viz Spuštění a distribuce. Funkci nestav jen kvůli MCP.
+- **Resource First:** vývojový server je sdílený. Nejvýš tři souběžné testovací procesy, před náročnou úlohou zkontroluj paměť.
+- **Autonomy First:** projekt má běžet sám. Člověka žádej jen o to, co nejde jinak.
 - Nový projekt má vyplněný [PRODUCT_ANALYSIS.md](PRODUCT_ANALYSIS.md) dřív, než vznikne homepage.
 - Co web slibuje, musí fungovat. Plánované funkce označ jako plánované.
 
