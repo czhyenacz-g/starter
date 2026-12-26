@@ -44,6 +44,7 @@ z URL) — nikdy ho neposílej do klienta.
 | Analytics (first-party) | `lib/analytics/{track-event,anonymous-id,rate-limit}.ts` | Základní stavební kameny pro first-party event log nad UCA (collection `analytics_events`) — bez Google Analytics/Meta Pixel/fingerprintingu. `trackEvent()` je fail-open zápis, `getOrCreateAnonymousId()` je SSR-safe localStorage UUID, `isRateLimited()` je in-memory limiter pro ingest endpoint. Záměrně bez hardcoded whitelistu eventů/tvaru metadata a bez `/api/events` route — to je vždy projekt-specifické, viz referenční implementace v HowToFish.cz (`lib/analytics/`, `app/api/events/route.ts`). |
 | Streams | `features/streams/{types,twitch,youtube,kick,index}.ts` | `getLiveStreams(query)` agreguje Twitch/YouTube/Kick, chybějící env = daná platforma se tiše přeskočí (`status: "not-configured"`), chyba jedné nesrazí ostatní. |
 | Feedback | `components/FeedbackCallout.tsx` | Jednoduché `<FeedbackCallout email title message />`, bez auth-gatingu. |
+| E-maily | `features/mailer/` | `sendMail()` přes Universal Mailer v UCA, pevné šablony cs/en. Bez `UCA_MAIL_TOKEN` se nic neposílá. |
 | MCP server | `lib/mcp/`, `components/mcp/`, `app/mcp`, `app/api/mcp`, `app/mcp.json`, `app/llms.txt` | Veřejný server pro AI asistenty, jen čtení. Zapne se sám, jakmile je vyplněný `lib/mcp/config.ts`; do té doby vrací 404. Postup: `docs/mcp.md`. |
 | Steam auth | `features/steam-auth/README.md` | **Pouze dokumentace, žádný kód** — vyžaduje vlastní DB, viz níže. |
 
@@ -282,9 +283,11 @@ pokaždé znovu.
 
 ---
 
-## E-mail (Zoho Mail)
+## E-mail
 
-Pro každou novou doménu se nastavuje přesměrování e-mailu přes **Zoho Mail** (bezplatný plán, vlastní doména).
+**Odesílání** obstará Universal Mailer v UCA (`features/mailer/README.md`). Nová schránka není potřeba, příjemce uvidí jméno projektu a společnou adresu.
+
+**Příjem** na vlastní doméně je nepovinný, jen když mají lidé psát na `info@DOMENA.cz`. Nastavuje se přesměrování e-mailu přes **Zoho Mail** (bezplatný plán, vlastní doména).
 
 ### Postup
 1. Přihlas se na [zoho.com/mail](https://www.zoho.com/mail/) (účet Hynek)
@@ -293,7 +296,7 @@ Pro každou novou doménu se nastavuje přesměrování e-mailu přes **Zoho Mai
 4. Nastav MX záznamy dle instrukcí Zoho (obvykle `mx.zoho.eu`)
 5. Vytvoř aliasy / přesměrování: Settings → Email Forwarding → přidej `info@DOMENA.cz` → přesměruj na `redakce@sokujiciodhaleni.cz`
 
-### Checklist pro e-mail
+### Checklist pro příjem e-mailů
 - [ ] Doména přidána a ověřena v Zoho Mail
 - [ ] MX záznamy nastaveny v DNS
 - [ ] Přesměrování `info@DOMENA.cz → redakce@sokujiciodhaleni.cz` funguje
@@ -312,7 +315,8 @@ Pro každou novou doménu se nastavuje přesměrování e-mailu přes **Zoho Mai
 - [ ] Vercel nasadil — URL funguje
 - [ ] OG image funguje: `https://DOMENA/api/og?title=Test`
 - [ ] Sitemap funguje: `https://DOMENA/sitemap.xml` (a `/robots.txt` na ni odkazuje)
-- [ ] E-mail přesměrování přes Zoho Mail nastaveno
+- [ ] Posílá-li projekt e-maily: přidaný v UCA → E-maily → Projekty, `UCA_MAIL_TOKEN` nastavený, zkušební zpráva dorazila
+- [ ] Nepovinně: přesměrování `info@DOMENA.cz` přes Zoho Mail
 
 MCP server (jen veřejné projekty, postup v `docs/mcp.md`):
 

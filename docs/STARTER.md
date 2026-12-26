@@ -55,9 +55,13 @@ budeš skutečně potřebovat.
 
 **Přihlášení e-mailem** (`features/passwordless-auth/`): jednorázový odkaz
 místo hesla, relace v cookie, správa API klíčů. Hotové jsou části bez
-databáze (tokeny, cookies, kontrola původu, odeslání přes UCA), tabulky a
+databáze (tokeny, cookies, kontrola původu), tabulky a
 bezpečnostní pravidla popisuje `README.md` tamtéž. Zapínejte ho, jen když
 projekt opravdu potřebuje účty.
+
+**E-maily** (`features/mailer/`): `sendMail({ kind, to, lang, … })` přes
+Universal Mailer v UCA. Projekt nepotřebuje schránku, SMTP ani účet u jiné
+služby, stačí `UCA_MAIL_TOKEN`. Bez něj se nic neposílá.
 
 **Streams** (`features/streams/`) — Twitch/YouTube/Kick "kdo právě
 streamuje [hru/kategorii]". `getLiveStreams(query)` agreguje všechny tři,

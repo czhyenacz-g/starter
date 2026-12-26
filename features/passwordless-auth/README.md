@@ -1,6 +1,6 @@
 # Přihlášení e-mailem bez hesla
 
-Obecné části, které nepotřebují databázi: `tokens.ts` (náhodné tokeny a otisky), `cookies.ts` (`__Host-` cookie relace), `origin.ts` (ochrana proti CSRF), `mail.ts` (odeslání přes UCA). Starter databázi nemá, tabulky a cesty si proto projekt doplní podle postupu níže. Celá implementace: DemoÚčet.cz, `lib/auth/` a `test/auth.test.ts`.
+Obecné části, které nepotřebují databázi: `tokens.ts` (náhodné tokeny a otisky), `cookies.ts` (`__Host-` cookie relace), `origin.ts` (ochrana proti CSRF), odeslání obstará `features/mailer/`. Starter databázi nemá, tabulky a cesty si proto projekt doplní podle postupu níže. Celá implementace: DemoÚčet.cz, `lib/auth/` a `test/auth.test.ts`.
 
 ## Tabulky
 - `users`: ověřený e-mail (unikátní, malými písmeny), čas ověření.
@@ -23,7 +23,7 @@ Obecné části, které nepotřebují databázi: `tokens.ts` (náhodné tokeny a
 Zobrazte je jednou, uložte otisk a poslední čtyři znaky. Víc pojmenovaných klíčů na účet dovolí výměnu bez výpadku: vytvořit nový, ověřit, odvolat starý. Celý klíč nikdy neposílejte e-mailem.
 
 ## Env
-`UCA_BASE_URL`, `UCA_MAIL_TOKEN` (jen scope `mail:transactional`). Projekt musí mít v UCA záznam v `config/transactional_mail.php` s povoleným původem odkazů.
+`UCA_BASE_URL`, `UCA_MAIL_TOKEN`. Zapojení projektu popisuje `features/mailer/README.md`.
 
 ## Co otestovat
 Opakované použití, prošlý token, token s jiným účelem, dvě souběžná potvrzení, cizí původ, vymyšlená cookie, odvolaná relace, stejná odpověď pro neznámou adresu, `GET` bez účinku.
