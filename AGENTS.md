@@ -4,6 +4,7 @@ Platí pro starter i pro každý projekt, který z něj vznikne. Technické post
 jsou v [CLAUDE.md](CLAUDE.md).
 
 - **Problem First:** před novou funkcí, stránkou nebo obsahem projdi otázky v [PRODUCT_PRINCIPLES.md](PRODUCT_PRINCIPLES.md). Bez jasných odpovědí patří nápad do backlogu jako hypotéza. Netýká se oprav chyb, bezpečnosti a údržby.
+- **Reuse First:** než začneš stavět vlastní službu, projdi společné služby UCA (`docs/SERVICES.md` v repozitáři universal-content-api). E-maily vždy přes `features/mailer/`, žádné vlastní SMTP, Resend ani schránka.
 - Nový projekt má vyplněný [PRODUCT_ANALYSIS.md](PRODUCT_ANALYSIS.md) dřív, než vznikne homepage.
 - Co web slibuje, musí fungovat. Plánované funkce označ jako plánované.
 
