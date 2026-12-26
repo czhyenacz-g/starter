@@ -15,6 +15,7 @@ Produkt není dokončen pouze implementací. Součástí spuštění je dohledat
 - **Bezpečné e-maily:** pevný předmět, cizí text jen v těle jako prostý text, limit na formulář, žádné klíče ani tokeny. Na neověřené adresy nic neposílej.
 - **Ověření:** formuláře a upozornění vyzkoušej na produkci s označenými testovacími údaji. Přijetí SMTP serverem není doručení do schránky.
 - **Katalogy a registry:** veď jeden dokument s texty a stavem žádostí. Nejdřív ověř, že záznam neexistuje. Odeslaná žádost není zveřejnění. Nic neplať a neobcházej ochrany.
-- **MCP server:** publikuj ho v oficiálním MCP Registry (`server.json`, `mcp-publisher`), řada katalogů z něj přebírá data. Při změně nástrojů nebo přihlášení vydej novou verzi, jinak ne.
+- **MCP server:** každý veřejný projekt má funkční MCP server a aktuální dokumentaci na `/mcp` (postup: [docs/mcp.md](docs/mcp.md)). U každé nové veřejné funkce zvaž, jestli ji má smysl zpřístupnit nástrojem nad existující logikou. Soukromý projekt má `visibility: "private"`. Při založení každého nového veřejného projektu připrav funkční MCP, dokumentaci, metadata, centrální měření a registrační podklady. Po skutečném spuštění produkce ověř MCP klientem, přidej projekt do centrální evidence a zahrň jej do procesu bezplatných MCP registrací. Neveřejné projekty nikdy automaticky nepublikuj.
+- **MCP Registry:** server publikuj ho v oficiálním MCP Registry (`server.json`, `mcp-publisher`), řada katalogů z něj přebírá data. Při změně nástrojů nebo přihlášení vydej novou verzi, jinak ne.
 - **Měření:** sleduj aktivaci (první skutečné použití) a návrat, ne jen návštěvy. Vlastní testy z čísel vynech.
 - **KISS:** monitoring a reporty přidej do stávajících úloh, nestav nový systém.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.darbujan/project-slug",
+  "title": "PROJECT_NAME",
+  "description": "TODO: anglicky, nejvýš 100 znaků",
+  "version": "1.0.0",
+  "websiteUrl": "https://PROJECT_DOMAIN/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://PROJECT_DOMAIN/api/mcp"
+    }
+  ]
+}

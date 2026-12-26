@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "doplnit",
+  "version": "1.0.0",
+  "description": "DOPLNIT anglicky",
+  "author": {
+    "name": "DOPLNIT",
+    "email": "DOPLNIT",
+    "url": "https://DOPLNIT"
+  },
+  "homepage": "https://DOPLNIT/chatgpt",
+  "keywords": [
+    "DOPLNIT"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DOPLNIT",
+        "shortDescription": "DOPLNIT, do 30 znaků",
+        "longDescription": "DOPLNIT anglicky: co umí, pro koho, co neumí, kde má data",
+        "developerName": "DOPLNIT",
+        "category": "Other",
+        "capabilities": [
+          "DOPLNIT"
+        ],
+        "websiteURL": "https://DOPLNIT/chatgpt",
+        "supportURL": "https://DOPLNIT/chatgpt#support",
+        "privacyPolicyURL": "https://DOPLNIT",
+        "termsOfServiceURL": "https://DOPLNIT",
+        "defaultPrompt": [
+          "DOPLNIT"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "DOPLNIT",
+              "prompt": "DOPLNIT",
+              "tools_triggered": "DOPLNIT",
+              "expected_behavior": "DOPLNIT, včetně chování, když data nejsou"
+            },
+            {
+              "description": "DOPLNIT",
+              "prompt": "DOPLNIT",
+              "tools_triggered": "DOPLNIT",
+              "expected_behavior": "DOPLNIT, včetně chování, když data nejsou"
+            },
+            {
+              "description": "DOPLNIT",
+              "prompt": "DOPLNIT",
+              "tools_triggered": "DOPLNIT",
+              "expected_behavior": "DOPLNIT, včetně chování, když data nejsou"
+            },
+            {
+              "description": "DOPLNIT",
+              "prompt": "DOPLNIT",
+              "tools_triggered": "DOPLNIT",
+              "expected_behavior": "DOPLNIT, včetně chování, když data nejsou"
+            },
+            {
+              "description": "DOPLNIT",
+              "prompt": "DOPLNIT",
+              "tools_triggered": "DOPLNIT",
+              "expected_behavior": "DOPLNIT, včetně chování, když data nejsou"
+            }
+          ],
+          "negative": [
+            {
+              "description": "DOPLNIT, co má plugin odmítnout a proč",
+              "prompt": "DOPLNIT"
+            },
+            {
+              "description": "DOPLNIT, co má plugin odmítnout a proč",
+              "prompt": "DOPLNIT"
+            },
+            {
+              "description": "DOPLNIT, co má plugin odmítnout a proč",
+              "prompt": "DOPLNIT"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "DOPLNIT"
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release.",
+        "translations": {
+          "cs-CZ": {
+            "subtitle": "DOPLNIT",
+            "description": "DOPLNIT"
+          }
+        }
+      }
+    }
+  }
+}

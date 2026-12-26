@@ -44,6 +44,7 @@ z URL) — nikdy ho neposílej do klienta.
 | Analytics (first-party) | `lib/analytics/{track-event,anonymous-id,rate-limit}.ts` | Základní stavební kameny pro first-party event log nad UCA (collection `analytics_events`) — bez Google Analytics/Meta Pixel/fingerprintingu. `trackEvent()` je fail-open zápis, `getOrCreateAnonymousId()` je SSR-safe localStorage UUID, `isRateLimited()` je in-memory limiter pro ingest endpoint. Záměrně bez hardcoded whitelistu eventů/tvaru metadata a bez `/api/events` route — to je vždy projekt-specifické, viz referenční implementace v HowToFish.cz (`lib/analytics/`, `app/api/events/route.ts`). |
 | Streams | `features/streams/{types,twitch,youtube,kick,index}.ts` | `getLiveStreams(query)` agreguje Twitch/YouTube/Kick, chybějící env = daná platforma se tiše přeskočí (`status: "not-configured"`), chyba jedné nesrazí ostatní. |
 | Feedback | `components/FeedbackCallout.tsx` | Jednoduché `<FeedbackCallout email title message />`, bez auth-gatingu. |
+| MCP server | `lib/mcp/`, `components/mcp/`, `app/mcp`, `app/api/mcp`, `app/mcp.json`, `app/llms.txt` | Veřejný server pro AI asistenty, jen čtení. Zapne se sám, jakmile je vyplněný `lib/mcp/config.ts`; do té doby vrací 404. Postup: `docs/mcp.md`. |
 | Steam auth | `features/steam-auth/README.md` | **Pouze dokumentace, žádný kód** — vyžaduje vlastní DB, viz níže. |
 
 ### Jak zapínat/vypínat features
@@ -200,6 +201,10 @@ Soubory kde se placeholdery vyskytují:
 - `app/sitemap.ts` — SITE_URL
 - `app/robots.ts` — sitemap URL
 - `package.json` — `"name"` pole
+- `app/config/project.ts` — název, doména a `PROJECT_SLUG` (malá písmena a pomlčky). Slug nahraď jen tady, hromadné nahrazení by rozbilo proměnnou `UCA_PROJECT_SLUG`
+- `lib/mcp/config.ts` — popis česky i anglicky, problém, cílová skupina, jazyk, trh, co web umí, důležité odkazy, příklady dotazů a `visibility` (`public`, nebo `private` u soukromého a interního projektu)
+
+Potom spusť `node scripts/mcp-server-json.ts` a `npm test`. Test neprojde, dokud v konfiguraci MCP zůstane text ze šablony.
 
 ### 3. Inicializuj Git a pushnui na GitHub
 
@@ -308,6 +313,26 @@ Pro každou novou doménu se nastavuje přesměrování e-mailu přes **Zoho Mai
 - [ ] OG image funguje: `https://DOMENA/api/og?title=Test`
 - [ ] Sitemap funguje: `https://DOMENA/sitemap.xml` (a `/robots.txt` na ni odkazuje)
 - [ ] E-mail přesměrování přes Zoho Mail nastaveno
+
+MCP server (jen veřejné projekty, postup v `docs/mcp.md`):
+
+- [ ] MCP konfigurace odpovídá projektu.
+- [ ] MCP neobsahuje placeholdery starteru.
+- [ ] MCP server funguje v produkci.
+- [ ] Dokumentace odpovídá skutečným nástrojům.
+- [ ] MCP nezpřístupňuje neveřejná data.
+- [ ] `npm run mcp:check` proti produkci končí větou „Připraveno k registraci“.
+- [ ] Projekt je v centrální evidenci MCP serverů: denní kontrola, měření i veřejný katalog.
+- [ ] V centrálním přehledu je vidět první volání.
+- [ ] Server je v oficiálním MCP Registry a stav ostatních katalogů se sleduje v evidenci.
+
+---
+
+## MCP server: trvalé pravidlo
+
+Každý nový veřejný projekt musí obsahovat funkční MCP server a aktuální veřejnou MCP dokumentaci. Při implementaci nové veřejné funkcionality vždy vyhodnoť, zda má praktický smysl zpřístupnit ji prostřednictvím MCP. Maximálně využívej existující aplikační logiku. Nevytvářej komplexní funkcionalitu pouze kvůli MCP. Při změnách udržuj metadata, popisy nástrojů, dokumentaci a registrační podklady aktuální. Respektuj principy Problem First a KISS.
+
+Při založení každého nového veřejného projektu připrav funkční MCP, dokumentaci, metadata, centrální měření a registrační podklady. Po skutečném spuštění produkce ověř MCP klientem, přidej projekt do centrální evidence a zahrň jej do procesu bezplatných MCP registrací. Neveřejné projekty nikdy automaticky nepublikuj.
 
 ---
 
