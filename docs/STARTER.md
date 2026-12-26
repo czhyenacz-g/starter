@@ -63,6 +63,10 @@ projekt opravdu potřebuje účty.
 Universal Mailer v UCA. Projekt nepotřebuje schránku, SMTP ani účet u jiné
 služby, stačí `UCA_MAIL_TOKEN`. Bez něj se nic neposílá.
 
+**Sociální sítě** (`features/social/`): zveřejněné články předá do UCA
+Social, která je sdílí bez dalšího schvalování. Vlastní publikační kód ani
+token Facebook stránky projekt nemá.
+
 **Streams** (`features/streams/`) — Twitch/YouTube/Kick "kdo právě
 streamuje [hru/kategorii]". `getLiveStreams(query)` agreguje všechny tři,
 chybějící env proměnné = daná platforma se tiše přeskočí, chyba jednoho

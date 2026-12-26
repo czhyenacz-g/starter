@@ -46,6 +46,7 @@ z URL) — nikdy ho neposílej do klienta.
 | Feedback | `components/FeedbackCallout.tsx` | Jednoduché `<FeedbackCallout email title message />`, bez auth-gatingu. |
 | E-maily | `features/mailer/` | `sendMail()` přes Universal Mailer v UCA, pevné šablony cs/en. Bez `UCA_MAIL_TOKEN` se nic neposílá. |
 | MCP server | `lib/mcp/`, `components/mcp/`, `app/mcp`, `app/api/mcp`, `app/mcp.json`, `app/llms.txt` | Veřejný server pro AI asistenty, jen čtení. Zapne se sám, jakmile je vyplněný `lib/mcp/config.ts`; do té doby vrací 404. Postup: `docs/mcp.md`. |
+| Sociální sítě | `features/social/uca-social.ts` | Předá zveřejněný obsah do UCA Social. **Sociální publikování vždy přes UCA Social. Nevytvářet vlastní publikační implementace ani nepožadovat lokální Facebook Page tokeny.** Approve once, publish everywhere: zveřejněný článek je schválený i pro sdílení. Postup v `features/social/README.md`. |
 | Steam auth | `features/steam-auth/README.md` | **Pouze dokumentace, žádný kód** — vyžaduje vlastní DB, viz níže. |
 
 ### Jak zapínat/vypínat features
@@ -351,3 +352,11 @@ Obsahuje příklady:
 - GoatCounter + Vercel Analytics
 - QR kód generování
 - LocalStorage pro uložení nastavení
+
+## Průběžné ukládání práce
+
+Session může kdykoli skončit (paměť, výpadek). U delší práce proto veď
+`~/.cache/<úkol>/STATE.md`: zadání, co je hotové, další krok. Zapisuj po
+každém uceleném kroku a po přerušení ho přečti jako první. Hotové a
+otestované části průběžně commituj. Build, testy a lint spouštěj přes
+`npm run`, po sobě.
