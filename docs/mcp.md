@@ -1,6 +1,6 @@
 # MCP server projektu
 
-Každý veřejný projekt má server, přes který z něj můžou číst AI asistenti (Claude, ChatGPT, Cursor). Ve výchozím stavu jen čtení, bez přihlášení. Nástroj, který něco mění, musí mít `writes: true` a oprávnění si ověřit sám z hlavičky `Authorization`.
+Každý veřejný projekt má server, přes který z něj můžou číst AI asistenti (Claude, ChatGPT, Cursor). Ve výchozím stavu jen čtení, bez přihlášení. Nástroj, který něco mění, musí mít `writes: true`. Když k tomu chce klíč, má i `needsKey: true` a oprávnění si ověří sám z hlavičky `Authorization`.
 
 | Adresa | Co to je | Soubor |
 |---|---|---|

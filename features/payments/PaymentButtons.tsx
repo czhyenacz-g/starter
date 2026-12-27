@@ -12,7 +12,7 @@ export const formatPrice = ({ amount, currency }: Offer) => `${new Intl.NumberFo
  * Tlačítka pro nákup služby, jedno na každý zapnutý způsob platby. `buy` je serverová akce projektu, která založí objednávku.
  * Platba ve VCZK pokračuje na stránce DemoÚčet.cz, platba v korunách ukáže QR kód a údaje k převodu.
  */
-export default function PaymentButtons({ label, offers, buy, className }: { label: string; offers: Offer[]; buy: (currency: Currency) => Promise<BuyResult>; className?: string }) {
+export default function PaymentButtons({ label, offers, buy, className, showPrice = true }: { label: string; offers: Offer[]; buy: (currency: Currency) => Promise<BuyResult>; className?: string; /** false jen tam, kde je cena napsaná hned vedle a způsob platby je jediný. */ showPrice?: boolean }) {
   const [busy, setBusy] = useState<Currency | null>(null);
   const [error, setError] = useState("");
   const [bank, setBank] = useState<Pick<Order, "bank_transfer" | "qr"> | null>(null);
@@ -32,7 +32,7 @@ export default function PaymentButtons({ label, offers, buy, className }: { labe
       <div className="flex flex-wrap gap-3">
         {offers.map((offer) => (
           <button key={offer.currency} type="button" disabled={busy !== null} onClick={() => start(offer.currency)} className={className}>
-            {busy === offer.currency ? "Připravuji platbu…" : `${label} za ${formatPrice(offer)}`}
+            {busy === offer.currency ? "Připravuji platbu…" : showPrice ? `${label} za ${formatPrice(offer)}` : label}
           </button>
         ))}
       </div>

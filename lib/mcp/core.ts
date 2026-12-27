@@ -57,6 +57,8 @@ export type McpTool = {
   example: Record<string, unknown>;
   /** true = nástroj něco mění. Oprávnění si ověří sám, z hlavičky Authorization předané do `run`. */
   writes?: boolean;
+  /** Nástroj chce klíč v hlavičce Authorization: Bearer. */
+  needsKey?: boolean;
   run: (args: never, request: Request) => unknown;
 };
 
@@ -76,6 +78,7 @@ export const fold = (value: string): string => value.normalize("NFD").replace(/\
 const PLACEHOLDER = /PROJECT_[A-Z]+|\bTODO\b|example\.(com|org)|lorem ipsum/i;
 
 export const isReadOnly = (tools: McpTool[]): boolean => !tools.some((t) => t.writes);
+export const isKeyless = (tools: McpTool[]): boolean => !tools.some((t) => t.needsKey);
 
 /** Seznam chyb v konfiguraci. Dokud není prázdný, server se nezveřejní. */
 export function configProblems(config: McpConfig, tools: McpTool[]): string[] {
@@ -172,7 +175,7 @@ export function mcpJson(config: McpConfig, tools: McpTool[]) {
     documentation: docsUrl(config),
     endpoint: endpointUrl(config),
     transport: "streamable-http",
-    authentication: isReadOnly(tools) ? "none" : "optional",
+    authentication: isKeyless(tools) ? "none" : "optional",
     read_only: isReadOnly(tools),
     price: "free",
     version: config.version,
@@ -206,9 +209,9 @@ export function serverJson(config: McpConfig) {
 }
 
 const LLMS = {
-  cs: { purpose: "Co web řeší", audience: "Pro koho", lang: "Jazyk a země", pages: "Důležité stránky", mcp: "MCP server", docs: "Dokumentace", endpoint: "Adresa (Streamable HTTP, bez přihlášení, jen čtení)", endpointWrites: "Adresa (Streamable HTTP, čtení bez přihlášení)", meta: "Strojová metadata", tools: "Nástroje", data: "Data" },
-  en: { purpose: "Purpose", audience: "Audience", lang: "Language and country", pages: "Key pages", mcp: "MCP server", docs: "Documentation", endpoint: "Endpoint (Streamable HTTP, no sign-in, read-only)", endpointWrites: "Endpoint (Streamable HTTP, reading needs no sign-in)", meta: "Machine-readable metadata", tools: "Tools", data: "Data" },
-  de: { purpose: "Wofür die Website da ist", audience: "Zielgruppe", lang: "Sprache und Land", pages: "Wichtige Seiten", mcp: "MCP-Server", docs: "Dokumentation", endpoint: "Adresse (Streamable HTTP, ohne Anmeldung, nur Lesen)", endpointWrites: "Adresse (Streamable HTTP, Lesen ohne Anmeldung)", meta: "Maschinenlesbare Metadaten", tools: "Werkzeuge", data: "Daten" },
+  cs: { purpose: "Co web řeší", audience: "Pro koho", lang: "Jazyk a země", pages: "Důležité stránky", mcp: "MCP server", docs: "Dokumentace", endpoint: "Adresa (Streamable HTTP, bez přihlášení, jen čtení)", endpointOpen: "Adresa (Streamable HTTP, bez přihlášení)", endpointKey: "Adresa (Streamable HTTP, čtení bez přihlášení)", meta: "Strojová metadata", tools: "Nástroje", data: "Data" },
+  en: { purpose: "Purpose", audience: "Audience", lang: "Language and country", pages: "Key pages", mcp: "MCP server", docs: "Documentation", endpoint: "Endpoint (Streamable HTTP, no sign-in, read-only)", endpointOpen: "Endpoint (Streamable HTTP, no sign-in)", endpointKey: "Endpoint (Streamable HTTP, reading needs no sign-in)", meta: "Machine-readable metadata", tools: "Tools", data: "Data" },
+  de: { purpose: "Wofür die Website da ist", audience: "Zielgruppe", lang: "Sprache und Land", pages: "Wichtige Seiten", mcp: "MCP-Server", docs: "Dokumentation", endpoint: "Adresse (Streamable HTTP, ohne Anmeldung, nur Lesen)", endpointOpen: "Adresse (Streamable HTTP, ohne Anmeldung)", endpointKey: "Adresse (Streamable HTTP, Lesen ohne Anmeldung)", meta: "Maschinenlesbare Metadaten", tools: "Werkzeuge", data: "Daten" },
 } as const;
 
 export function llmsTxt(config: McpConfig, tools: McpTool[]): string {
@@ -226,7 +229,7 @@ ${config.links.map((l) => `- [${l.title}](${absolute(config, l.url)}): ${l.descr
 
 ## ${t.mcp}
 - ${t.docs}: ${docsUrl(config)}
-- ${isReadOnly(tools) ? t.endpoint : t.endpointWrites}: ${endpointUrl(config)}
+- ${!isKeyless(tools) ? t.endpointKey : isReadOnly(tools) ? t.endpoint : t.endpointOpen}: ${endpointUrl(config)}
 - ${t.meta}: ${config.url}/mcp.json
 
 ### ${t.tools}
