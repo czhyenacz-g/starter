@@ -53,6 +53,10 @@ AdSlot.tsx` je připravený render-prop wrapper (žádný vlastní vzhled).
 `features/steam-auth/README.md` pro ověřený integrační postup, až ho
 budeš skutečně potřebovat.
 
+**Platby** (`features/payments/`): prodej služby za koruny převodem nebo za
+virtuální VCZK přes Universal Payments v UCA. Postup, ukázka objednávky,
+potvrzení i zapnutí služby bez databáze je v `README.md` tamtéž.
+
 **Přihlášení e-mailem** (`features/passwordless-auth/`): jednorázový odkaz
 místo hesla, relace v cookie, správa API klíčů. Hotové jsou části bez
 databáze (tokeny, cookies, kontrola původu), tabulky a

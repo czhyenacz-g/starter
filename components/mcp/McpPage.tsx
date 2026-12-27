@@ -1,4 +1,4 @@
-import { MCP_LIMITS, absolute, endpointUrl, toolDocs, type McpConfig, type McpTool } from "@/lib/mcp/core";
+import { MCP_LIMITS, absolute, endpointUrl, isReadOnly, toolDocs, type McpConfig, type McpTool } from "@/lib/mcp/core";
 import { clientStrings, mcpStrings } from "@/lib/mcp/strings";
 import { CopyButton, GuideDetails, TryTool, type TryField } from "./McpInteractive";
 
@@ -25,7 +25,7 @@ export function McpPage({ config, tools, ui, heading = true }: { config: McpConf
   const rows: [string, string][] = [
     [t.rows.transport, "Streamable HTTP"],
     [t.rows.protocol, t.rows.protocolValue],
-    [t.rows.auth, t.rows.authValue],
+    [t.rows.auth, isReadOnly(tools) ? t.rows.authValue : t.rows.authWrites],
     [t.rows.limits, t.rows.limitsValue(MCP_LIMITS.requestsPerMinute)],
     [t.rows.errors, t.rows.errorsValue],
     [t.rows.version, config.version],
@@ -40,7 +40,7 @@ export function McpPage({ config, tools, ui, heading = true }: { config: McpConf
     <div className={ui.wrap}>
       {heading && <h1 className={ui.h1}>{t.title(config.name)}</h1>}
       <p className={ui.lead}>{config.lead}</p>
-      <p className={`mt-4 text-sm ${ui.muted}`}>{t.facts.join(" · ")}</p>
+      <p className={`mt-4 text-sm ${ui.muted}`}>{(isReadOnly(tools) ? t.facts : t.factsWrites).join(" · ")}</p>
 
       <h2 className={ui.h2}>{t.endpoint}</h2>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">

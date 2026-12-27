@@ -15,6 +15,18 @@ podle něj.
 
 ---
 
+## Human Maintainability First
+
+Kód vytvořený pomocí AI musí být srozumitelný, udržovatelný a opravitelný člověkem i bez použití AI.
+
+- Jasné názvy, přímý tok dat, málo vrstev a závislostí. Komentář říká proč, ne co.
+- Čitelné migrace, testy hlavních pravidel, typy a lint bez výjimek.
+- Chyba se ohlásí. Žádné tiché náhradní cesty ani ignorované chybové stavy.
+- Mrtvý kód se maže hned.
+- README modulu řekne, kde data vznikají, kde se kontrolují a co dělat při poruše.
+
+---
+
 ## Platforma: Universal Content API (UCA) — čti jako první
 
 Existuje sdílený backend **Universal Content API** (`https://content-api.darbujan.com`,
@@ -45,6 +57,7 @@ z URL) — nikdy ho neposílej do klienta.
 | Streams | `features/streams/{types,twitch,youtube,kick,index}.ts` | `getLiveStreams(query)` agreguje Twitch/YouTube/Kick, chybějící env = daná platforma se tiše přeskočí (`status: "not-configured"`), chyba jedné nesrazí ostatní. |
 | Feedback | `components/FeedbackCallout.tsx` | Jednoduché `<FeedbackCallout email title message />`, bez auth-gatingu. |
 | E-maily | `features/mailer/` | `sendMail()` přes Universal Mailer v UCA, pevné šablony cs/en. Bez `UCA_MAIL_TOKEN` se nic neposílá. |
+| Platby | `features/payments/` | Universal Payments v UCA: `createOrder`, `readPaymentWebhook`, `paidUntil`, tlačítka. CZK převodem i virtuální VCZK. **Vlastní platební bránu, párování ani evidenci zůstatků nezakládat.** Bez `UCA_PAYMENTS_TOKEN` je vypnuté. |
 | MCP server | `lib/mcp/`, `components/mcp/`, `app/mcp`, `app/api/mcp`, `app/mcp.json`, `app/llms.txt` | Veřejný server pro AI asistenty, jen čtení. Zapne se sám, jakmile je vyplněný `lib/mcp/config.ts`; do té doby vrací 404. Postup: `docs/mcp.md`. |
 | Sociální sítě | `features/social/uca-social.ts` | Předá zveřejněný obsah do UCA Social. **Sociální publikování vždy přes UCA Social. Nevytvářet vlastní publikační implementace ani nepožadovat lokální Facebook Page tokeny.** Approve once, publish everywhere: zveřejněný článek je schválený i pro sdílení. Postup v `features/social/README.md`. |
 | Steam auth | `features/steam-auth/README.md` | **Pouze dokumentace, žádný kód** — vyžaduje vlastní DB, viz níže. |

@@ -1,4 +1,4 @@
-// Veřejný MCP server pro čtení. Soubor je ve všech projektech stejný (zdroj: repozitář starter),
+// Veřejný MCP server. Nástroje jen čtou, výjimku přiznává `writes`. Soubor je ve všech projektech stejný (zdroj: repozitář starter),
 // projektové věci patří do config.ts a tools.ts. Nic tu nezávisí na Next.js, jde testovat samostatně.
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { z } from "zod";
@@ -55,10 +55,12 @@ export type McpTool = {
   input: z.ZodObject;
   /** Ukázkové parametry pro dokumentaci, vyzkoušení na webu a testy. */
   example: Record<string, unknown>;
-  run: (args: never) => unknown;
+  /** true = nástroj něco mění. Oprávnění si ověří sám, z hlavičky Authorization předané do `run`. */
+  writes?: boolean;
+  run: (args: never, request: Request) => unknown;
 };
 
-export function defineTool<S extends z.ZodObject>(tool: Omit<McpTool, "input" | "example" | "run"> & { input: S; example: z.input<S>; run: (args: z.output<S>) => unknown }): McpTool {
+export function defineTool<S extends z.ZodObject>(tool: Omit<McpTool, "input" | "example" | "run"> & { input: S; example: z.input<S>; run: (args: z.output<S>, request: Request) => unknown }): McpTool {
   return tool as unknown as McpTool;
 }
 
@@ -72,6 +74,8 @@ export const docsUrl = (config: McpConfig): string => `${config.url}/mcp`;
 export const fold = (value: string): string => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 const PLACEHOLDER = /PROJECT_[A-Z]+|\bTODO\b|example\.(com|org)|lorem ipsum/i;
+
+export const isReadOnly = (tools: McpTool[]): boolean => !tools.some((t) => t.writes);
 
 /** Seznam chyb v konfiguraci. Dokud není prázdný, server se nezveřejní. */
 export function configProblems(config: McpConfig, tools: McpTool[]): string[] {
@@ -124,7 +128,7 @@ export function allTools(config: McpConfig, tools: McpTool[]): McpTool[] {
         tools: ["get_project_info", "get_important_links", ...tools.map((x) => x.name)],
         data_note: config.dataNoteEn,
         authentication_required: false,
-        read_only: true,
+        read_only: isReadOnly(tools),
         documentation: docsUrl(config),
         version: config.version,
       }),
@@ -168,8 +172,8 @@ export function mcpJson(config: McpConfig, tools: McpTool[]) {
     documentation: docsUrl(config),
     endpoint: endpointUrl(config),
     transport: "streamable-http",
-    authentication: "none",
-    read_only: true,
+    authentication: isReadOnly(tools) ? "none" : "optional",
+    read_only: isReadOnly(tools),
     price: "free",
     version: config.version,
     tools: toolDocs(config, tools).map(({ about: _about, ...t }) => (void _about, t)),
@@ -202,9 +206,9 @@ export function serverJson(config: McpConfig) {
 }
 
 const LLMS = {
-  cs: { purpose: "Co web řeší", audience: "Pro koho", lang: "Jazyk a země", pages: "Důležité stránky", mcp: "MCP server", docs: "Dokumentace", endpoint: "Adresa (Streamable HTTP, bez přihlášení, jen čtení)", meta: "Strojová metadata", tools: "Nástroje", data: "Data" },
-  en: { purpose: "Purpose", audience: "Audience", lang: "Language and country", pages: "Key pages", mcp: "MCP server", docs: "Documentation", endpoint: "Endpoint (Streamable HTTP, no sign-in, read-only)", meta: "Machine-readable metadata", tools: "Tools", data: "Data" },
-  de: { purpose: "Wofür die Website da ist", audience: "Zielgruppe", lang: "Sprache und Land", pages: "Wichtige Seiten", mcp: "MCP-Server", docs: "Dokumentation", endpoint: "Adresse (Streamable HTTP, ohne Anmeldung, nur Lesen)", meta: "Maschinenlesbare Metadaten", tools: "Werkzeuge", data: "Daten" },
+  cs: { purpose: "Co web řeší", audience: "Pro koho", lang: "Jazyk a země", pages: "Důležité stránky", mcp: "MCP server", docs: "Dokumentace", endpoint: "Adresa (Streamable HTTP, bez přihlášení, jen čtení)", endpointWrites: "Adresa (Streamable HTTP, čtení bez přihlášení)", meta: "Strojová metadata", tools: "Nástroje", data: "Data" },
+  en: { purpose: "Purpose", audience: "Audience", lang: "Language and country", pages: "Key pages", mcp: "MCP server", docs: "Documentation", endpoint: "Endpoint (Streamable HTTP, no sign-in, read-only)", endpointWrites: "Endpoint (Streamable HTTP, reading needs no sign-in)", meta: "Machine-readable metadata", tools: "Tools", data: "Data" },
+  de: { purpose: "Wofür die Website da ist", audience: "Zielgruppe", lang: "Sprache und Land", pages: "Wichtige Seiten", mcp: "MCP-Server", docs: "Dokumentation", endpoint: "Adresse (Streamable HTTP, ohne Anmeldung, nur Lesen)", endpointWrites: "Adresse (Streamable HTTP, Lesen ohne Anmeldung)", meta: "Maschinenlesbare Metadaten", tools: "Werkzeuge", data: "Daten" },
 } as const;
 
 export function llmsTxt(config: McpConfig, tools: McpTool[]): string {
@@ -222,7 +226,7 @@ ${config.links.map((l) => `- [${l.title}](${absolute(config, l.url)}): ${l.descr
 
 ## ${t.mcp}
 - ${t.docs}: ${docsUrl(config)}
-- ${t.endpoint}: ${endpointUrl(config)}
+- ${isReadOnly(tools) ? t.endpoint : t.endpointWrites}: ${endpointUrl(config)}
 - ${t.meta}: ${config.url}/mcp.json
 
 ### ${t.tools}
@@ -280,7 +284,7 @@ export function createMcpRoute(options: { config: McpConfig; tools: McpTool[]; r
     return ++hit.count > MCP_LIMITS.requestsPerMinute ? Math.ceil((hit.reset - now) / 1000) : 0;
   }
 
-  function buildServer(outcome: { ok?: boolean; error?: McpEvent["error"] }): McpServer {
+  function buildServer(outcome: { ok?: boolean; error?: McpEvent["error"] }, request: Request): McpServer {
     const server = new McpServer(
       { name: config.registryName, title: config.name, version: config.version, websiteUrl: config.url },
       { instructions: `${config.descriptionEn} ${config.dataNoteEn}` },
@@ -288,12 +292,12 @@ export function createMcpRoute(options: { config: McpConfig; tools: McpTool[]; r
     for (const tool of tools) {
       server.registerTool(
         tool.name,
-        { title: tool.title, description: tool.description, inputSchema: tool.input, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+        { title: tool.title, description: tool.description, inputSchema: tool.input, annotations: { readOnlyHint: !tool.writes, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
         async (args: unknown) => {
           let timer: ReturnType<typeof setTimeout> | undefined;
           try {
             const timeout = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), MCP_LIMITS.toolTimeoutMs); });
-            const result = (await Promise.race([Promise.resolve().then(() => tool.run(args as never)), timeout])) as Record<string, unknown>;
+            const result = (await Promise.race([Promise.resolve().then(() => tool.run(args as never, request)), timeout])) as Record<string, unknown>;
             outcome.ok = true;
             return { content: [{ type: "text" as const, text: JSON.stringify(result) }], structuredContent: result };
           } catch (error) {
@@ -344,7 +348,7 @@ export function createMcpRoute(options: { config: McpConfig; tools: McpTool[]; r
     else if (method === "initialize" || method === "server/discover") report?.(() => ({ ...base, event: "mcp_connect" }));
 
     // Bez relací: každý požadavek má vlastní server. Obslouží protokol 2026-07-28 i starší klienty.
-    const handler = createMcpHandler(() => buildServer(outcome), { responseMode: "json", onerror: () => {} });
+    const handler = createMcpHandler(() => buildServer(outcome, request), { responseMode: "json", onerror: () => {} });
     return handler.fetch(new Request(request.url, { method: "POST", headers: request.headers, body: raw, signal: request.signal }), { parsedBody: body });
   }
 
