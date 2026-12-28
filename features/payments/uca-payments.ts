@@ -2,10 +2,10 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // Platby přes Universal Payments v UCA (docs/PAYMENTS.md v jeho repozitáři). Soubor je ve všech projektech stejný, zdroj je starter.
-// Projekt určuje službu a cenu, UCA drží objednávku a potvrdí ji. Zůstatky VCZK vede DemoÚčet.cz, projekt je nikdy nevidí.
+// Projekt určuje službu a cenu, UCA drží objednávku a potvrdí ji. Zůstatky VCZK vede VCZK.cz, projekt je nikdy nevidí.
 // Volejte jen ze serveru. Cenu nikdy neberte z prohlížeče.
 
-/** CZK = skutečné koruny převodem. VCZK = virtuální měna z DemoÚčet.cz, ne peníze. Kurz mezi nimi neexistuje. */
+/** CZK = skutečné koruny převodem. VCZK = virtuální měna z VCZK.cz, ne peníze. Kurz mezi nimi neexistuje. */
 export type Currency = "CZK" | "VCZK";
 export type Order = {
   id: string;

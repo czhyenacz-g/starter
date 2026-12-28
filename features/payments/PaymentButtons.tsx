@@ -10,7 +10,7 @@ export const formatPrice = ({ amount, currency }: Offer) => `${new Intl.NumberFo
 
 /**
  * Tlačítka pro nákup služby, jedno na každý zapnutý způsob platby. `buy` je serverová akce projektu, která založí objednávku.
- * Platba ve VCZK pokračuje na stránce DemoÚčet.cz, platba v korunách ukáže QR kód a údaje k převodu.
+ * Platba ve VCZK pokračuje na stránce VCZK.cz, platba v korunách ukáže QR kód a údaje k převodu.
  */
 export default function PaymentButtons({ label, offers, buy, className, showPrice = true }: { label: string; offers: Offer[]; buy: (currency: Currency) => Promise<BuyResult>; className?: string; /** false jen tam, kde je cena napsaná hned vedle a způsob platby je jediný. */ showPrice?: boolean }) {
   const [busy, setBusy] = useState<Currency | null>(null);

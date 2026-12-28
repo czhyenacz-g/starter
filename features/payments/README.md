@@ -1,13 +1,13 @@
 # Platby přes Universal Payments
 
-Prodej služby za skutečné koruny (převod, QR) nebo za virtuální VCZK z DemoÚčet.cz. Objednávky, párování s bankou i potvrzení řeší UCA. **Nezakládejte projektu vlastní platební bránu, párování plateb ani evidenci zůstatků.** Funkční vzor je StreamerSetup.cz (`lib/highlight`).
+Prodej služby za skutečné koruny (převod, QR) nebo za virtuální VCZK z [VCZK.cz](https://vczk.cz). DemoÚčet.cz = finanční sandbox, VCZK.cz = univerzální virtuální měna, UCA = společná platební infrastruktura. Simulovanými penězi DEMO se platit nedá. Objednávky, párování s bankou i potvrzení řeší UCA. **Nezakládejte projektu vlastní platební bránu, párování plateb ani evidenci zůstatků.** Funkční vzor je StreamerSetup.cz (`lib/highlight`).
 
 ```mermaid
 sequenceDiagram
   participant P as Plátce
   participant W as Projekt
   participant U as UCA
-  participant D as DemoÚčet nebo banka
+  participant D as VCZK.cz nebo banka
   P->>W: klikne na „Koupit“
   W->>U: createOrder (cenu zná jen server)
   W-->>P: VCZK: platební stránka, CZK: QR kód
@@ -25,7 +25,7 @@ sequenceDiagram
        UCA_PAYMENTS_TOKEN=
        UCA_PAYMENTS_WEBHOOK_SECRET=
 
-4. Aplikaci, která bere VCZK, přidejte v DemoÚčtu do `lib/wallet/apps.ts`.
+4. Aplikaci, která bere VCZK, přidejte v repozitáři demoucet-cz do `lib/wallet/apps.ts`.
 
 ## Založení objednávky
 
